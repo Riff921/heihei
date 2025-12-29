@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koleksi Makalah Basis Data</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@400;600&display=swap');
+        
+        .paper-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .paper-card:hover:not(.disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            border-left-color: #2563eb;
+        }
+        
+        .paper-card.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .paper-card.selected {
+            border-left-color: #10b981;
+            box-shadow: 0 0 0 2px #10b981;
+        }
+        
+        .content-section {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .back-button {
+            transition: all 0.2s ease;
+        }
+        
+        .back-button:hover {
+            transform: translateX(-4px);
+        }
+        
+        .toc-item {
+            transition: all 0.2s ease;
+        }
+        
+        .toc-item:hover {
+            background-color: rgba(37, 99, 235, 0.1);
+            padding-left: 1.5rem;
+        }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto"></div>
+  <script>
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyeG558-mehUo7qpETSAvQLsM-wBvqsTEotGAItLTa0xADYAq-kuYDmmvr6f2pd2vve/exec';
+
+        const defaultConfig = {
+            main_title: "Koleksi Makalah Basis Data",
+            subtitle: "Pilih satu makalah untuk Anda baca",
+            background_color: "#f8fafc",
+            surface_color: "#ffffff",
+            text_color: "#1e293b",
+            primary_action_color: "#2563eb",
+            secondary_action_color: "#64748b",
+            font_family: "Merriweather",
+            font_size: 16
+        };
+
+        const papers = [
+            {
+                id: 1,
+                title: "Pengenalan Sistem Basis Data",
+                author: "Tim Peneliti Basis Data",
+                date: "2024",
+                sections: {
+                    kata_pengantar: `Puji syukur kehadirat Tuhan Yang Maha Esa atas segala rahmat dan karunia-Nya sehingga makalah tentang "Pengenalan Sistem Basis Data" ini dapat diselesaikan dengan baik.
+
+Makalah ini disusun untuk memberikan pemahaman dasar tentang sistem basis data, yang merupakan fondasi penting dalam dunia teknologi informasi modern. Dalam era digital ini, basis data menjadi komponen vital yang mendukung hampir semua aplikasi dan sistem informasi.
+
+Kami menyadari bahwa makalah ini masih jauh dari sempurna. Oleh karena itu, kritik dan saran yang membangun sangat kami harapkan untuk perbaikan di masa mendatang.
+
+Akhir kata, semoga makalah ini dapat bermanfaat bagi pembaca dalam memahami konsep dasar sistem basis data.`,
+                    
+                    daftar_isi: [
+                        "Kata Pengantar",
+                        "Daftar Isi",
+                        "BAB I Pendahuluan",
+                        "1.1 Latar Belakang",
+                        "1.2 Rumusan Masalah",
+                        "1.3 Tujuan",
+                        "BAB II Pembahasan",
+                        "2.1 Pengertian Basis Data",
+                        "2.2 Komponen Sistem Basis Data",
+                        "2.3 Keuntungan Menggunakan Basis Data",
+                        "BAB III Penutup",
+                        "3.1 Kesimpulan",
+                        "3.2 Saran",
+                        "Daftar Pustaka"
+                    ],
+                    
+                    bab1: {
+                        title: "BAB I - PENDAHULUAN",
+                        latar_belakang: `Perkembangan teknologi informasi yang pesat telah membawa perubahan signifikan dalam cara kita menyimpan dan mengelola data. Basis data menjadi solusi fundamental untuk mengatasi masalah pengelolaan data yang kompleks dan besar.
+
+Sebelum era basis data, data disimpan dalam file-file terpisah yang sulit dikelola dan rentan terhadap inkonsistensi. Sistem basis data hadir sebagai solusi yang menawarkan cara terstruktur dan efisien dalam menyimpan, mengakses, dan mengelola informasi.
+
+Pemahaman tentang sistem basis data menjadi sangat penting bagi siapa saja yang berkecimpung dalam bidang teknologi informasi, baik sebagai pengembang, administrator, maupun pengguna sistem informasi.`,
+                        
+                        rumusan_masalah: [
+                            "Apa yang dimaksud dengan sistem basis data?",
+                            "Apa saja komponen utama dalam sistem basis data?",
+                            "Apa keuntungan menggunakan sistem basis data?"
+                        ],
+                        
+                        tujuan: [
+                            "Memahami konsep dasar sistem basis data",
+                            "Mengetahui komponen-komponen sistem basis data",
+                            "Memahami manfaat penggunaan sistem basis data"
+                        ]
+                    },
+                    
+                    bab2: {
+                        title: "BAB II - PEMBAHASAN",
+                        pengertian: `Basis data (database) adalah kumpulan data yang terorganisir secara sistematis dan disimpan secara elektronik dalam sistem komputer. Data dalam basis data biasanya dikelola oleh Database Management System (DBMS).
+
+Sistem basis data merupakan sistem yang terdiri dari kumpulan file yang saling berhubungan dan program yang memungkinkan pengguna untuk mengakses dan memodifikasi data tersebut. Tujuan utama sistem basis data adalah menyediakan cara untuk menyimpan dan mengambil informasi dengan mudah dan efisien.`,
+                        
+                        komponen: [
+                            {
+                                nama: "Hardware",
+                                deskripsi: "Perangkat keras yang digunakan untuk menjalankan sistem basis data, termasuk komputer, server, dan perangkat penyimpanan."
+                            },
+                            {
+                                nama: "Software",
+                                deskripsi: "DBMS dan aplikasi yang digunakan untuk mengelola dan mengakses data, seperti MySQL, Oracle, PostgreSQL."
+                            },
+                            {
+                                nama: "Data",
+                                deskripsi: "Informasi yang disimpan dalam basis data, terorganisir dalam tabel, baris, dan kolom."
+                            },
+                            {
+                                nama: "Prosedur",
+                                deskripsi: "Aturan dan instruksi yang mengatur penggunaan sistem basis data."
+                            },
+                            {
+                                nama: "Pengguna",
+                                deskripsi: "Orang yang berinteraksi dengan sistem basis data, termasuk administrator, programmer, dan end-user."
+                            }
+                        ],
+                        
+                        keuntungan: [
+                            "Mengurangi redundansi data",
+                            "Meningkatkan integritas data",
+                            "Memudahkan berbagi data antar pengguna",
+                            "Meningkatkan keamanan data",
+                            "Menjaga konsistensi data",
+                            "Memudahkan backup dan recovery",
+                            "Meningkatkan efisiensi akses data"
+                        ]
+                    },
+                    
+                    bab3: {
+                        title: "BAB III - PENUTUP",
+                        kesimpulan: `Sistem basis data merupakan komponen fundamental dalam teknologi informasi modern yang menyediakan cara terstruktur untuk menyimpan, mengelola, dan mengakses data. Dengan komponen-komponen yang saling terintegrasi, sistem basis data menawarkan solusi efisien untuk pengelolaan informasi.
+
+Penggunaan sistem basis data memberikan berbagai keuntungan signifikan, mulai dari pengurangan redundansi hingga peningkatan keamanan data. Pemahaman yang baik tentang sistem basis data sangat penting untuk mengoptimalkan pengelolaan informasi dalam organisasi.`,
+                        
+                        saran: [
+                            "Pelajari lebih dalam tentang berbagai jenis DBMS yang tersedia",
+                            "Praktikkan implementasi basis data dalam proyek nyata",
+                            "Ikuti perkembangan teknologi basis data terkini",
+                            "Pahami best practices dalam desain dan pengelolaan basis data"
+                        ]
+                    },
+                    
+                    daftar_pustaka: [
+                        "Connolly, T., & Begg, C. (2015). Database Systems: A Practical Approach to Design, Implementation, and Management. Pearson Education.",
+                        "Elmasri, R., & Navathe, S. B. (2016). Fundamentals of Database Systems. Pearson.",
+                        "Silberschatz, A., Korth, H. F., & Sudarshan, S. (2019). Database System Concepts. McGraw-Hill Education.",
+                        "Date, C. J. (2004). An Introduction to Database Systems. Pearson Education."
+                    ]
+                }
+            },
+            {
+                id: 2,
+                title: "Model Data Relasional",
+                author: "Tim Peneliti Basis Data",
+                date: "2024",
+                sections: {
+                    kata_pengantar: `Segala puji bagi Tuhan Yang Maha Esa yang telah memberikan rahmat dan hidayah-Nya sehingga makalah tentang "Model Data Relasional" ini dapat terselesaikan dengan baik.
+
+Model data relasional merupakan model yang paling banyak digunakan dalam sistem basis data modern. Pemahaman tentang model ini sangat penting bagi siapa saja yang ingin menguasai teknologi basis data.
+
+Makalah ini disusun untuk memberikan pemahaman komprehensif tentang konsep, struktur, dan implementasi model data relasional. Kami berharap makalah ini dapat menjadi referensi yang bermanfaat.
+
+Kritik dan saran yang membangun sangat kami harapkan untuk penyempurnaan makalah ini di masa mendatang.`,
+                    
+                    daftar_isi: [
+                        "Kata Pengantar",
+                        "Daftar Isi",
+                        "BAB I Pendahuluan",
+                        "1.1 Latar Belakang",
+                        "1.2 Rumusan Masalah",
+                        "1.3 Tujuan",
+                        "BAB II Pembahasan",
+                        "2.1 Konsep Model Relasional",
+                        "2.2 Struktur Data Relasional",
+                        "2.3 Operasi pada Model Relasional",
+                        "BAB III Penutup",
+                        "3.1 Kesimpulan",
+                        "3.2 Saran",
+                        "Daftar Pustaka"
+                    ],
+                    
+                    bab1: {
+                        title: "BAB I - PENDAHULUAN",
+                        latar_belakang: `Model data relasional diperkenalkan oleh E.F. Codd pada tahun 1970 dan telah menjadi standar de facto dalam industri basis data. Model ini menggunakan konsep matematika teori himpunan untuk merepresentasikan data dan hubungan antar data.
+
+Keunggulan model relasional terletak pada kesederhanaan konseptualnya dan fondasi matematika yang kuat. Model ini memungkinkan pengguna untuk memahami dan memanipulasi data tanpa perlu mengetahui detail implementasi fisiknya.
+
+Hingga saat ini, model relasional tetap menjadi pilihan utama untuk berbagai aplikasi, dari sistem informasi perusahaan hingga aplikasi web modern.`,
+                        
+                        rumusan_masalah: [
+                            "Apa konsep dasar model data relasional?",
+                            "Bagaimana struktur data dalam model relasional?",
+                            "Apa saja operasi yang dapat dilakukan pada model relasional?"
+                        ],
+                        
+                        tujuan: [
+                            "Memahami konsep fundamental model data relasional",
+                            "Mengetahui struktur dan komponen model relasional",
+                            "Memahami operasi-operasi dalam model relasional"
+                        ]
+                    },
+                    
+                    bab2: {
+                        title: "BAB II - PEMBAHASAN",
+                        pengertian: `Model data relasional adalah model data yang merepresentasikan data dalam bentuk tabel-tabel yang saling berhubungan. Setiap tabel terdiri dari baris (tuple) dan kolom (atribut), dengan setiap baris merepresentasikan satu entitas data.
+
+Konsep kunci dalam model relasional adalah relasi, yang secara matematis didefinisikan sebagai subset dari produk Cartesian dari domain-domain atribut. Dalam praktiknya, relasi diimplementasikan sebagai tabel dua dimensi.`,
+                        
+                        komponen: [
+                            {
+                                nama: "Tabel (Relasi)",
+                                deskripsi: "Struktur dasar yang menyimpan data dalam bentuk baris dan kolom. Setiap tabel merepresentasikan satu entitas."
+                            },
+                            {
+                                nama: "Baris (Tuple)",
+                                deskripsi: "Representasi dari satu instance entitas, berisi nilai-nilai untuk setiap atribut."
+                            },
+                            {
+                                nama: "Kolom (Atribut)",
+                                deskripsi: "Karakteristik atau properti dari entitas yang direpresentasikan oleh tabel."
+                            },
+                            {
+                                nama: "Primary Key",
+                                deskripsi: "Atribut atau kombinasi atribut yang secara unik mengidentifikasi setiap baris dalam tabel."
+                            },
+                            {
+                                nama: "Foreign Key",
+                                deskripsi: "Atribut yang mereferensikan primary key dari tabel lain, menciptakan hubungan antar tabel."
+                            },
+                            {
+                                nama: "Domain",
+                                deskripsi: "Himpunan nilai yang diperbolehkan untuk suatu atribut."
+                            }
+                        ],
+                        
+                        keuntungan: [
+                            "Struktur data yang sederhana dan intuitif",
+                            "Independensi data fisik dan logis",
+                            "Fleksibilitas dalam query dan manipulasi data",
+                            "Integritas data yang terjamin melalui constraints",
+                            "Standarisasi melalui SQL",
+                            "Dukungan untuk transaksi ACID",
+                            "Kemudahan dalam normalisasi data"
+                        ]
+                    },
+                    
+                    bab3: {
+                        title: "BAB III - PENUTUP",
+                        kesimpulan: `Model data relasional telah membuktikan dirinya sebagai model yang robust dan efektif untuk pengelolaan data. Dengan fondasi matematika yang kuat dan struktur yang sederhana, model ini memungkinkan representasi data yang jelas dan manipulasi yang efisien.
+
+Konsep-konsep seperti tabel, primary key, foreign key, dan normalisasi memberikan framework yang solid untuk desain basis data yang baik. Operasi-operasi relasional memungkinkan query yang powerful dan fleksibel.`,
+                        
+                        saran: [
+                            "Pelajari teori normalisasi untuk desain basis data yang optimal",
+                            "Praktikkan pembuatan diagram ER dan konversi ke model relasional",
+                            "Kuasai SQL sebagai bahasa standar untuk model relasional",
+                            "Pahami konsep integritas referensial dan constraints"
+                        ]
+                    },
+                    
+                    daftar_pustaka: [
+                        "Codd, E. F. (1970). A Relational Model of Data for Large Shared Data Banks. Communications of the ACM.",
+                        "Date, C. J. (2004). An Introduction to Database Systems. Pearson Education.",
+                        "Elmasri, R., & Navathe, S. B. (2016). Fundamentals of Database Systems. Pearson.",
+                        "Garcia-Molina, H., Ullman, J. D., & Widom, J. (2009). Database Systems: The Complete Book. Pearson."
+                    ]
+                }
+            },
+            {
+                id: 3,
+                title: "SQL dan Query Database",
+                author: "Tim Peneliti Basis Data",
+                date: "2024",
+                sections: {
+                    kata_pengantar: `Alhamdulillah, puji syukur kepada Tuhan Yang Maha Esa atas terselesaikannya makalah tentang "SQL dan Query Database" ini.
+
+SQL (Structured Query Language) merupakan bahasa standar yang digunakan untuk berinteraksi dengan sistem basis data relasional. Penguasaan SQL adalah keterampilan fundamental yang harus dimiliki oleh setiap profesional di bidang teknologi informasi.
+
+Makalah ini disusun untuk memberikan pemahaman komprehensif tentang SQL, mulai dari konsep dasar hingga query yang lebih kompleks. Kami berharap makalah ini dapat membantu pembaca dalam mempelajari dan menguasai SQL.
+
+Kami menyadari masih banyak kekurangan dalam makalah ini. Oleh karena itu, kritik dan saran yang membangun sangat kami harapkan.`,
+                    
+                    daftar_isi: [
+                        "Kata Pengantar",
+                        "Daftar Isi",
+                        "BAB I Pendahuluan",
+                        "1.1 Latar Belakang",
+                        "1.2 Rumusan Masalah",
+                        "1.3 Tujuan",
+                        "BAB II Pembahasan",
+                        "2.1 Pengenalan SQL",
+                        "2.2 Jenis-jenis Perintah SQL",
+                        "2.3 Query Dasar dan Lanjutan",
+                        "BAB III Penutup",
+                        "3.1 Kesimpulan",
+                        "3.2 Saran",
+                        "Daftar Pustaka"
+                    ],
+                    
+                    bab1: {
+                        title: "BAB I - PENDAHULUAN",
+                        latar_belakang: `SQL (Structured Query Language) dikembangkan pada tahun 1970-an di IBM dan telah menjadi bahasa standar untuk sistem manajemen basis data relasional. SQL memungkinkan pengguna untuk melakukan berbagai operasi pada data, mulai dari pengambilan hingga manipulasi data.
+
+Kemampuan SQL yang powerful namun relatif mudah dipelajari membuatnya menjadi skill yang sangat dicari di industri. Hampir semua sistem basis data modern mendukung SQL, meskipun dengan beberapa variasi dialek.
+
+Pemahaman yang baik tentang SQL tidak hanya penting untuk database administrator, tetapi juga untuk developer, data analyst, dan berbagai peran lain dalam teknologi informasi.`,
+                        
+                        rumusan_masalah: [
+                            "Apa yang dimaksud dengan SQL?",
+                            "Apa saja jenis-jenis perintah dalam SQL?",
+                            "Bagaimana cara membuat query SQL yang efektif?"
+                        ],
+                        
+                        tujuan: [
+                            "Memahami konsep dan fungsi SQL",
+                            "Mengetahui berbagai jenis perintah SQL",
+                            "Mampu membuat query SQL untuk berbagai keperluan"
+                        ]
+                    },
+                    
+                    bab2: {
+                        title: "BAB II - PEMBAHASAN",
+                        pengertian: `SQL (Structured Query Language) adalah bahasa pemrograman standar yang digunakan untuk mengelola dan memanipulasi data dalam sistem basis data relasional. SQL memungkinkan pengguna untuk melakukan operasi seperti membuat, membaca, memperbarui, dan menghapus data (CRUD operations).
+
+SQL bersifat deklaratif, artinya pengguna mendeskripsikan apa yang diinginkan, bukan bagaimana cara mendapatkannya. Sistem basis data kemudian mengoptimalkan dan mengeksekusi query tersebut.`,
+                        
+                        komponen: [
+                            {
+                                nama: "DDL (Data Definition Language)",
+                                deskripsi: "Perintah untuk mendefinisikan struktur basis data. Contoh: CREATE, ALTER, DROP, TRUNCATE."
+                            },
+                            {
+                                nama: "DML (Data Manipulation Language)",
+                                deskripsi: "Perintah untuk memanipulasi data dalam tabel. Contoh: SELECT, INSERT, UPDATE, DELETE."
+                            },
+                            {
+                                nama: "DCL (Data Control Language)",
+                                deskripsi: "Perintah untuk mengontrol akses ke data. Contoh: GRANT, REVOKE."
+                            },
+                            {
+                                nama: "TCL (Transaction Control Language)",
+                                deskripsi: "Perintah untuk mengelola transaksi. Contoh: COMMIT, ROLLBACK, SAVEPOINT."
+                            },
+                            {
+                                nama: "Clauses",
+                                deskripsi: "Bagian dari statement SQL seperti WHERE, ORDER BY, GROUP BY, HAVING."
+                            },
+                            {
+                                nama: "Functions",
+                                deskripsi: "Fungsi built-in untuk operasi pada data seperti COUNT, SUM, AVG, MAX, MIN."
+                            }
+                        ],
+                        
+                        keuntungan: [
+                            "Bahasa standar yang didukung oleh hampir semua DBMS",
+                            "Sintaks yang relatif mudah dipelajari",
+                            "Powerful untuk query data yang kompleks",
+                            "Mendukung operasi set-based yang efisien",
+                            "Memiliki mekanisme optimasi query otomatis",
+                            "Mendukung transaksi untuk integritas data",
+                            "Dapat diintegrasikan dengan berbagai bahasa pemrograman"
+                        ]
+                    },
+                    
+                    bab3: {
+                        title: "BAB III - PENUTUP",
+                        kesimpulan: `SQL merupakan bahasa yang sangat powerful dan esensial dalam pengelolaan basis data relasional. Dengan memahami berbagai jenis perintah SQL dan cara membuat query yang efektif, kita dapat memanfaatkan data dengan optimal.
+
+Penguasaan SQL membuka banyak peluang dalam karir teknologi informasi, dari database administration hingga data science. Kemampuan untuk menulis query yang efisien dan optimal sangat penting untuk performa aplikasi.`,
+                        
+                        saran: [
+                            "Praktikkan SQL secara rutin dengan dataset nyata",
+                            "Pelajari query optimization dan execution plans",
+                            "Pahami perbedaan dialek SQL antar DBMS",
+                            "Kuasai advanced features seperti window functions dan CTEs",
+                            "Pelajari best practices dalam penulisan SQL"
+                        ]
+                    },
+                    
+                    daftar_pustaka: [
+                        "Beaulieu, A. (2020). Learning SQL: Generate, Manipulate, and Retrieve Data. O'Reilly Media.",
+                        "Forta, B. (2018). SQL in 10 Minutes a Day, Sams Teach Yourself. Pearson Education.",
+                        "Vieira, R. (2020). Pro T-SQL 2019: Toward Speed, Scalability, and Standardization. Apress.",
+                        "Molinaro, A. (2020). SQL Cookbook: Query Solutions and Techniques. O'Reilly Media."
+                    ]
+                }
+            },
+            {
+                id: 4,
+                title: "Normalisasi Database",
+                author: "Tim Peneliti Basis Data",
+                date: "2024",
+                sections: {
+                    kata_pengantar: `Dengan mengucap syukur kepada Tuhan Yang Maha Esa, makalah tentang "Normalisasi Database" ini dapat diselesaikan dengan baik.
+
+Normalisasi merupakan proses penting dalam desain basis data yang bertujuan untuk mengurangi redundansi dan meningkatkan integritas data. Pemahaman tentang normalisasi sangat penting untuk menciptakan struktur basis data yang efisien dan maintainable.
+
+Makalah ini disusun untuk memberikan pemahaman mendalam tentang konsep normalisasi, berbagai bentuk normal, dan penerapannya dalam desain basis data. Kami berharap makalah ini dapat menjadi panduan yang bermanfaat.
+
+Kami terbuka terhadap kritik dan saran untuk perbaikan makalah ini di masa mendatang.`,
+                    
+                    daftar_isi: [
+                        "Kata Pengantar",
+                        "Daftar Isi",
+                        "BAB I Pendahuluan",
+                        "1.1 Latar Belakang",
+                        "1.2 Rumusan Masalah",
+                        "1.3 Tujuan",
+                        "BAB II Pembahasan",
+                        "2.1 Konsep Normalisasi",
+                        "2.2 Bentuk-bentuk Normal",
+                        "2.3 Proses Normalisasi",
+                        "BAB III Penutup",
+                        "3.1 Kesimpulan",
+                        "3.2 Saran",
+                        "Daftar Pustaka"
+                    ],
+                    
+                    bab1: {
+                        title: "BAB I - PENDAHULUAN",
+                        latar_belakang: `Normalisasi database adalah teknik desain yang dikembangkan untuk mengatasi masalah anomali dalam basis data. Tanpa normalisasi yang tepat, basis data dapat mengalami masalah seperti redundansi data, anomali update, insert, dan delete.
+
+Proses normalisasi melibatkan dekomposisi tabel menjadi tabel-tabel yang lebih kecil dengan hubungan yang jelas, mengikuti aturan-aturan bentuk normal tertentu. Tujuannya adalah menciptakan struktur data yang efisien, konsisten, dan mudah dimaintain.
+
+Pemahaman tentang normalisasi sangat penting bagi database designer untuk menciptakan skema basis data yang optimal dan menghindari masalah-masalah yang dapat timbul dari desain yang buruk.`,
+                        
+                        rumusan_masalah: [
+                            "Apa yang dimaksud dengan normalisasi database?",
+                            "Apa saja bentuk-bentuk normal dalam normalisasi?",
+                            "Bagaimana proses melakukan normalisasi database?"
+                        ],
+                        
+                        tujuan: [
+                            "Memahami konsep dan tujuan normalisasi database",
+                            "Mengetahui berbagai bentuk normal dan aturannya",
+                            "Mampu melakukan proses normalisasi pada desain database"
+                        ]
+                    },
+                    
+                    bab2: {
+                        title: "BAB II - PEMBAHASAN",
+                        pengertian: `Normalisasi adalah proses mengorganisir data dalam basis data untuk mengurangi redundansi dan meningkatkan integritas data. Proses ini melibatkan pembagian tabel besar menjadi tabel-tabel yang lebih kecil dan mendefinisikan hubungan antar tabel tersebut.
+
+Tujuan utama normalisasi adalah menghilangkan data yang redundan, memastikan dependensi data masuk akal, dan melindungi data dari anomali insert, update, dan delete. Normalisasi dilakukan melalui serangkaian aturan yang disebut bentuk normal (normal forms).`,
+                        
+                        komponen: [
+                            {
+                                nama: "First Normal Form (1NF)",
+                                deskripsi: "Setiap atribut harus atomic (tidak dapat dibagi lagi), tidak ada repeating groups, dan setiap baris harus unik."
+                            },
+                            {
+                                nama: "Second Normal Form (2NF)",
+                                deskripsi: "Memenuhi 1NF dan semua atribut non-key harus fully dependent pada primary key (tidak ada partial dependency)."
+                            },
+                            {
+                                nama: "Third Normal Form (3NF)",
+                                deskripsi: "Memenuhi 2NF dan tidak ada transitive dependency (atribut non-key tidak bergantung pada atribut non-key lain)."
+                            },
+                            {
+                                nama: "Boyce-Codd Normal Form (BCNF)",
+                                deskripsi: "Versi yang lebih ketat dari 3NF, setiap determinant harus menjadi candidate key."
+                            },
+                            {
+                                nama: "Fourth Normal Form (4NF)",
+                                deskripsi: "Memenuhi BCNF dan tidak ada multi-valued dependencies."
+                            },
+                            {
+                                nama: "Fifth Normal Form (5NF)",
+                                deskripsi: "Memenuhi 4NF dan tidak ada join dependencies yang tidak trivial."
+                            }
+                        ],
+                        
+                        keuntungan: [
+                            "Mengurangi redundansi data secara signifikan",
+                            "Meningkatkan integritas dan konsistensi data",
+                            "Memudahkan maintenance dan update data",
+                            "Menghindari anomali insert, update, dan delete",
+                            "Mengoptimalkan penggunaan storage",
+                            "Meningkatkan fleksibilitas struktur data",
+                            "Memudahkan query dan reporting"
+                        ]
+                    },
+                    
+                    bab3: {
+                        title: "BAB III - PENUTUP",
+                        kesimpulan: `Normalisasi adalah proses fundamental dalam desain basis data yang bertujuan menciptakan struktur data yang efisien dan bebas dari anomali. Dengan mengikuti aturan-aturan bentuk normal, kita dapat menghindari masalah redundansi dan inkonsistensi data.
+
+Meskipun normalisasi sangat penting, perlu diingat bahwa dalam beberapa kasus, denormalisasi terkontrol mungkin diperlukan untuk optimasi performa. Keputusan ini harus diambil dengan pertimbangan yang matang terhadap trade-off yang ada.`,
+                        
+                        saran: [
+                            "Praktikkan normalisasi dengan berbagai kasus nyata",
+                            "Pahami trade-off antara normalisasi dan performa",
+                            "Pelajari kapan denormalisasi diperlukan",
+                            "Gunakan tools untuk memvisualisasikan proses normalisasi",
+                            "Selalu dokumentasikan keputusan desain database"
+                        ]
+                    },
+                    
+                    daftar_pustaka: [
+                        "Codd, E. F. (1972). Further Normalization of the Data Base Relational Model. IBM Research Report.",
+                        "Kent, W. (1983). A Simple Guide to Five Normal Forms in Relational Database Theory. Communications of the ACM.",
+                        "Date, C. J. (2004). An Introduction to Database Systems. Pearson Education.",
+                        "Hernandez, M. J. (2013). Database Design for Mere Mortals. Addison-Wesley Professional."
+                    ]
+                }
+            },
+            {
+                id: 5,
+                title: "Keamanan Basis Data",
+                author: "Tim Peneliti Basis Data",
+                date: "2024",
+                sections: {
+                    kata_pengantar: `Segala puji bagi Tuhan Yang Maha Esa yang telah memberikan rahmat dan karunia-Nya sehingga makalah tentang "Keamanan Basis Data" ini dapat diselesaikan.
+
+Di era digital ini, keamanan basis data menjadi aspek yang sangat krusial. Data merupakan aset berharga yang harus dilindungi dari berbagai ancaman, baik dari dalam maupun luar organisasi.
+
+Makalah ini disusun untuk memberikan pemahaman komprehensif tentang berbagai aspek keamanan basis data, mulai dari ancaman yang ada hingga strategi perlindungan yang dapat diterapkan. Kami berharap makalah ini dapat meningkatkan kesadaran tentang pentingnya keamanan data.
+
+Kritik dan saran yang membangun sangat kami harapkan untuk penyempurnaan makalah ini.`,
+                    
+                    daftar_isi: [
+                        "Kata Pengantar",
+                        "Daftar Isi",
+                        "BAB I Pendahuluan",
+                        "1.1 Latar Belakang",
+                        "1.2 Rumusan Masalah",
+                        "1.3 Tujuan",
+                        "BAB II Pembahasan",
+                        "2.1 Ancaman Keamanan Database",
+                        "2.2 Mekanisme Keamanan",
+                        "2.3 Best Practices Keamanan",
+                        "BAB III Penutup",
+                        "3.1 Kesimpulan",
+                        "3.2 Saran",
+                        "Daftar Pustaka"
+                    ],
+                    
+                    bab1: {
+                        title: "BAB I - PENDAHULUAN",
+                        latar_belakang: `Keamanan basis data menjadi semakin penting seiring dengan meningkatnya nilai data sebagai aset organisasi. Pelanggaran keamanan data dapat mengakibatkan kerugian finansial yang besar, kerusakan reputasi, dan konsekuensi hukum.
+
+Ancaman terhadap keamanan basis data terus berkembang, mulai dari serangan cyber yang sophisticated hingga ancaman dari dalam organisasi. Oleh karena itu, implementasi strategi keamanan yang komprehensif menjadi keharusan.
+
+Pemahaman tentang berbagai aspek keamanan basis data sangat penting bagi administrator database, developer, dan semua pihak yang terlibat dalam pengelolaan data organisasi.`,
+                        
+                        rumusan_masalah: [
+                            "Apa saja ancaman terhadap keamanan basis data?",
+                            "Bagaimana mekanisme untuk melindungi basis data?",
+                            "Apa best practices dalam keamanan basis data?"
+                        ],
+                        
+                        tujuan: [
+                            "Memahami berbagai ancaman keamanan basis data",
+                            "Mengetahui mekanisme perlindungan basis data",
+                            "Memahami best practices dalam implementasi keamanan"
+                        ]
+                    },
+                    
+                    bab2: {
+                        title: "BAB II - PEMBAHASAN",
+                        pengertian: `Keamanan basis data adalah perlindungan basis data dari ancaman yang dapat mengakibatkan kehilangan, modifikasi, atau akses tidak sah terhadap data. Keamanan basis data mencakup berbagai aspek, mulai dari kontrol akses hingga enkripsi data.
+
+Tujuan utama keamanan basis data adalah menjaga confidentiality (kerahasiaan), integrity (integritas), dan availability (ketersediaan) data, yang dikenal sebagai CIA triad. Implementasi keamanan yang efektif memerlukan pendekatan berlapis (defense in depth).`,
+                        
+                        komponen: [
+                            {
+                                nama: "Authentication",
+                                deskripsi: "Proses verifikasi identitas pengguna sebelum memberikan akses ke sistem basis data."
+                            },
+                            {
+                                nama: "Authorization",
+                                deskripsi: "Penentuan hak akses dan privilege yang dimiliki pengguna terhadap objek database."
+                            },
+                            {
+                                nama: "Encryption",
+                                deskripsi: "Pengamanan data melalui enkripsi, baik data at rest maupun data in transit."
+                            },
+                            {
+                                nama: "Auditing",
+                                deskripsi: "Pencatatan dan monitoring aktivitas database untuk deteksi dan investigasi insiden."
+                            },
+                            {
+                                nama: "Backup & Recovery",
+                                deskripsi: "Strategi backup regular dan prosedur recovery untuk melindungi dari kehilangan data."
+                            },
+                            {
+                                nama: "Network Security",
+                                deskripsi: "Perlindungan komunikasi database melalui firewall, VPN, dan secure protocols."
+                            }
+                        ],
+                        
+                        keuntungan: [
+                            "Melindungi data sensitif dari akses tidak sah",
+                            "Mencegah kehilangan atau kerusakan data",
+                            "Memenuhi compliance dan regulasi",
+                            "Menjaga kepercayaan pelanggan dan stakeholder",
+                            "Mengurangi risiko kerugian finansial",
+                            "Meningkatkan integritas dan reliabilitas data",
+                            "Memudahkan audit dan monitoring"
+                        ]
+                    },
+                    
+                    bab3: {
+                        title: "BAB III - PENUTUP",
+                        kesimpulan: `Keamanan basis data adalah aspek kritis yang tidak boleh diabaikan dalam pengelolaan data organisasi. Dengan implementasi mekanisme keamanan yang tepat dan mengikuti best practices, risiko terhadap keamanan data dapat diminimalkan.
+
+Keamanan basis data bukan hanya tanggung jawab administrator database, tetapi merupakan tanggung jawab bersama seluruh organisasi. Pendekatan berlapis dan proaktif dalam keamanan sangat penting untuk melindungi aset data yang berharga.`,
+                        
+                        saran: [
+                            "Implementasikan security policy yang komprehensif",
+                            "Lakukan security audit secara berkala",
+                            "Berikan training keamanan kepada semua pengguna",
+                            "Selalu update sistem dengan security patches terbaru",
+                            "Implementasikan principle of least privilege",
+                            "Monitor dan log semua aktivitas database",
+                            "Siapkan incident response plan"
+                        ]
+                    },
+                    
+                    daftar_pustaka: [
+                        "Bertino, E., & Sandhu, R. (2005). Database Security - Concepts, Approaches, and Challenges. IEEE Transactions on Dependable and Secure Computing.",
+                        "Litchfield, D. (2005). The Database Hacker's Handbook: Defending Database Servers. Wiley.",
+                        "Gertz, M., & Jajodia, S. (2007). Handbook of Database Security. Springer.",
+                        "Chapple, M., & Ballad, B. (2011). Information Security Illuminated. Jones & Bartlett Learning."
+                    ]
+                }
+            }
+        ];
+
+        let currentView = 'list';
+        let selectedPaper = null;
+        let userSelections = [];
+        let currentUserId = localStorage.getItem('user_id') || 'user_' + Math.random().toString(36).substr(2, 9);
+        let isLoading = false;
+
+        // Simpan user ID ke localStorage
+        localStorage.setItem('user_id', currentUserId);
+
+        async function loadUserSelections() {
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL + '?action=get&user_id=' + currentUserId);
+                const result = await response.json();
+                
+                if (result.status === 'success' && result.data) {
+                    userSelections = result.data;
+                }
+            } catch (error) {
+                console.error('Error loading selections:', error);
+            }
+        }
+
+        async function selectPaper(paperId) {
+            const userSelection = userSelections.find(s => s.user_id === currentUserId);
+            
+            if (userSelection) {
+                showMessage('Anda sudah memilih makalah sebelumnya!');
+                return;
+            }
+
+            isLoading = true;
+            render();
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: currentUserId,
+                        paper_id: paperId,
+                        selected_at: new Date().toISOString()
+                    })
+                });
+
+                // Karena mode no-cors, kita tidak bisa membaca response
+                // Asumsikan berhasil dan update local state
+                userSelections.push({
+                    user_id: currentUserId,
+                    paper_id: paperId,
+                    selected_at: new Date().toISOString()
+                });
+
+                selectedPaper = papers.find(p => p.id === paperId);
+                currentView = 'content';
+                isLoading = false;
+                render();
+            } catch (error) {
+                isLoading = false;
+                showMessage('Gagal memilih makalah. Silakan coba lagi.');
+                render();
+            }
+        }
+
+        function showMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #ef4444;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                z-index: 1000;
+                font-size: 14px;
+                max-width: 90%;
+                text-align: center;
+            `;
+            messageDiv.textContent = message;
+            document.body.appendChild(messageDiv);
+
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 3000);
+        }
+
+        function renderPaperList() {
+            const customFont = window.elementSdk?.config?.font_family || defaultConfig.font_family;
+            const baseSize = window.elementSdk?.config?.font_size || defaultConfig.font_size;
+            const backgroundColor = window.elementSdk?.config?.background_color || defaultConfig.background_color;
+            const surfaceColor = window.elementSdk?.config?.surface_color || defaultConfig.surface_color;
+            const textColor = window.elementSdk?.config?.text_color || defaultConfig.text_color;
+            const primaryColor = window.elementSdk?.config?.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryColor = window.elementSdk?.config?.secondary_action_color || defaultConfig.secondary_action_color;
+            const mainTitle = window.elementSdk?.config?.main_title || defaultConfig.main_title;
+            const subtitle = window.elementSdk?.config?.subtitle || defaultConfig.subtitle;
+
+            const userSelection = userSelections.find(s => s.user_id === currentUserId);
+
+            return `
+                <div style="background: ${backgroundColor}; font-family: '${customFont}', 'Open Sans', sans-serif; color: ${textColor}; min-height: 100%; padding: 1.5rem 0.75rem;">
+                    <div style="max-width: 1200px; margin: 0 auto; padding: 0 0.5rem;">
+                        <header style="text-align: center; margin-bottom: 2rem;">
+                            <h1 style="font-size: clamp(${baseSize * 1.5}px, 5vw, ${baseSize * 2.5}px); font-weight: 700; margin-bottom: 0.5rem; color: ${primaryColor}; line-height: 1.2; word-wrap: break-word; padding: 0 0.5rem;">
+                                ${mainTitle}
+                            </h1>
+                            <p style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize * 1.1}px); color: ${secondaryColor}; line-height: 1.4; padding: 0 0.5rem;">
+                                ${subtitle}
+                            </p>
+                            ${userSelection ? `
+                                <div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #10b981; color: white; border-radius: 8px; display: inline-block;">
+                                    ✓ Anda telah memilih makalah
+                                </div>
+                            ` : ''}
+                        </header>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem;">
+                            ${papers.map(paper => {
+                                const isSelected = userSelection && userSelection.paper_id === paper.id;
+                                const isDisabled = userSelection && userSelection.paper_id !== paper.id;
+                                
+                                return `
+                                    <div class="paper-card ${isDisabled ? 'disabled' : ''} ${isSelected ? 'selected' : ''}" 
+                                         style="background: ${surfaceColor}; border-radius: 12px; padding: 1.25rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); cursor: ${isDisabled ? 'not-allowed' : 'pointer'};" 
+                                         data-paper-id="${paper.id}"
+                                         data-disabled="${isDisabled}">
+                                        <div style="display: flex; align-items: start; gap: 0.875rem; margin-bottom: 1rem;">
+                                            <div style="background: ${isSelected ? '#10b981' : primaryColor}; color: white; width: 44px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: ${baseSize * 1.4}px; font-weight: 700; flex-shrink: 0;">
+                                                ${isSelected ? '✓' : paper.id}
+                                            </div>
+                                            <div style="flex: 1; min-width: 0;">
+                                                <h3 style="font-size: ${baseSize * 1.15}px; font-weight: 600; margin-bottom: 0.5rem; color: ${textColor}; line-height: 1.3; word-wrap: break-word;">
+                                                    ${paper.title}
+                                                </h3>
+                                                <p style="font-size: ${baseSize * 0.8}px; color: ${secondaryColor}; line-height: 1.4;">
+                                                    ${paper.author} • ${paper.date}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <button style="width: 100%; background: ${isSelected ? '#10b981' : isDisabled ? '#94a3b8' : primaryColor}; color: white; border: none; padding: 0.875rem; border-radius: 8px; font-size: ${baseSize * 0.95}px; font-weight: 600; cursor: ${isDisabled ? 'not-allowed' : 'pointer'}; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                            ${isLoading && !isDisabled ? '<div class="spinner"></div>' : ''}
+                                            ${isSelected ? 'Makalah Anda →' : isDisabled ? 'Tidak Tersedia' : 'Pilih Makalah →'}
+                                        </button>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPaperContent(paper) {
+            const customFont = window.elementSdk?.config?.font_family || defaultConfig.font_family;
+            const baseSize = window.elementSdk?.config?.font_size || defaultConfig.font_size;
+            const backgroundColor = window.elementSdk?.config?.background_color || defaultConfig.background_color;
+            const surfaceColor = window.elementSdk?.config?.surface_color || defaultConfig.surface_color;
+            const textColor = window.elementSdk?.config?.text_color || defaultConfig.text_color;
+            const primaryColor = window.elementSdk?.config?.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryColor = window.elementSdk?.config?.secondary_action_color || defaultConfig.secondary_action_color;
+
+            return `
+                <div class="content-section" style="background: ${backgroundColor}; font-family: '${customFont}', 'Open Sans', sans-serif; color: ${textColor}; min-height: 100%; padding: 1.5rem 0.75rem;">
+                    <div style="max-width: 900px; margin: 0 auto; padding: 0 0.5rem;">
+                        <button class="back-button" style="background: ${secondaryColor}; color: white; border: none; padding: 0.75rem 1.25rem; border-radius: 8px; font-size: ${baseSize * 0.95}px; cursor: pointer; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            ← Kembali ke Daftar
+                        </button>
+
+                        <div style="background: ${surfaceColor}; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                            <div style="text-align: center; padding-bottom: 1.5rem; border-bottom: 2px solid ${primaryColor};">
+                                <h1 style="font-size: clamp(${baseSize * 1.4}px, 5vw, ${baseSize * 2}px); font-weight: 700; margin-bottom: 1rem; color: ${primaryColor}; line-height: 1.3; word-wrap: break-word;">
+                                    ${paper.title}
+                                </h1>
+                                <p style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize}px); color: ${secondaryColor};">
+                                    Oleh: ${paper.author}
+                                </p>
+                                <p style="font-size: clamp(${baseSize * 0.85}px, 2.5vw, ${baseSize * 0.9}px); color: ${secondaryColor};">
+                                    ${paper.date}
+                                </p>
+                            </div>
+
+                            <div style="margin-top: 1.5rem;">
+                                <h2 style="font-size: clamp(${baseSize * 1.2}px, 4vw, ${baseSize * 1.5}px); font-weight: 700; margin-bottom: 1rem; color: ${primaryColor};">
+                                    KATA PENGANTAR
+                                </h2>
+                                <p style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize}px); line-height: 1.8; text-align: justify; white-space: pre-line; word-wrap: break-word;">
+                                    ${paper.sections.kata_pengantar}
+                                </p>
+                            </div>
+
+                            <div style="margin-top: 2rem;">
+                                <h2 style="font-size: clamp(${baseSize * 1.2}px, 4vw, ${baseSize * 1.5}px); font-weight: 700; margin-bottom: 1rem; color: ${primaryColor};">
+                                    DAFTAR ISI
+                                </h2>
+                                <div style="background: ${backgroundColor}; padding: 1rem; border-radius: 8px;">
+                                    ${paper.sections.daftar_isi.map((item, index) => `
+                                        <div class="toc-item" style="padding: 0.625rem; margin-bottom: 0.5rem; border-radius: 6px; font-size: clamp(${baseSize * 0.85}px, 2.5vw, ${baseSize}px); word-wrap: break-word;">
+                                            ${item}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 2rem;">
+                                <h2 style="font-size: clamp(${baseSize * 1.3}px, 4.5vw, ${baseSize * 1.75}px); font-weight: 700; margin-bottom: 1.5rem; color: ${primaryColor}; text-align: center; line-height: 1.3;">
+                                    ${paper.sections.bab1.title}
+                                </h2>
+                                
+                                <h3 style="font-size: clamp(${baseSize * 1.05}px, 3.5vw, ${baseSize * 1.25}px); font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; color: ${textColor};">
+                                    1.1 Latar Belakang
+                                </h3>
+                                <p style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize}px); line-height: 1.8; text-align: justify; white-space: pre-line; word-wrap: break-word;">
+                                    ${paper.sections.bab1.latar_belakang}
+                                </p>
+
+                                <h3 style="font-size: clamp(${baseSize * 1.05}px, 3.5vw, ${baseSize * 1.25}px); font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; color: ${textColor};">
+                                    1.2 Rumusan Masalah
+                                </h3>
+                                <ol style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize}px); line-height: 1.8; padding-left: 1.5rem;">
+                                    ${paper.sections.bab1.rumusan_masalah.map(item => `<li style="margin-bottom: 0.5rem; word-wrap: break-word;">${item}</li>`).join('')}
+                                </ol>
+
+                                <h3 style="font-size: clamp(${baseSize * 1.05}px, 3.5vw, ${baseSize * 1.25}px); font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; color: ${textColor};">
+                                    1.3 Tujuan
+                                </h3>
+                                <ol style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize}px); line-height: 1.8; padding-left: 1.5rem;">
+                                    ${paper.sections.bab1.tujuan.map(item => `<li style="margin-bottom: 0.5rem; word-wrap: break-word;">${item}</li>`).join('')}
+                                </ol>
+                            </div>
+
+                            <div style="margin-top: 2rem;">
+                                <h2 style="font-size: clamp(${baseSize * 1.3}px, 4.5vw, ${baseSize * 1.75}px); font-weight: 700; margin-bottom: 1.5rem; color: ${primaryColor}; text-align: center; line-height: 1.3;">
+                                    ${paper.sections.bab2.title}
+                                </h2>
+                                
+                                <h3 style="font-size: clamp(${baseSize * 1.05}px, 3.5vw, ${baseSize * 1.25}px); font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; color: ${textColor};">
+                                    2.1 Pengertian
+                                </h3>
+                                <p style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize}px); line-height: 1.8; text-align: justify; white-space: pre-line; word-wrap: break-word;">
+                                    ${paper.sections.bab2.pengertian}
+                                </p>
+
+                                <h3 style="font-size: clamp(${baseSize * 1.05}px, 3.5vw, ${baseSize * 1.25}px); font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; color: ${textColor};">
+                                    2.2 Komponen/Aspek Utama
+                                </h3>
+                                ${paper.sections.bab2.komponen.map(comp => `
+                                    <div style="background: ${backgroundColor}; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid ${primaryColor};">
+                                        <h4 style="font-size: clamp(${baseSize * 0.95}px, 3vw, ${baseSize * 1.1}px); font-weight: 600; margin-bottom: 0.5rem; color: ${primaryColor}; word-wrap: break-word;">
+                                            ${comp.nama}
+                                        </h4>
+                                        <p style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize}px); line-height: 1.6; word-wrap: break-word;">
+                                            ${comp.deskripsi}
+                                        </p>
+                                    </div>
+                                `).join('')}
+
+                                <h3 style="font-size: clamp(${baseSize * 1.05}px, 3.5vw, ${baseSize * 1.25}px); font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; color: ${textColor};">
+                                    2.3 Keuntungan/Manfaat
+                                </h3>
+                                <ul style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize}px); line-height: 1.8; padding-left: 1.5rem;">
+                                    ${paper.sections.bab2.keuntungan.map(item => `<li style="margin-bottom: 0.5rem; word-wrap: break-word;">${item}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div style="margin-top: 2rem;">
+                                <h2 style="font-size: clamp(${baseSize * 1.3}px, 4.5vw, ${baseSize * 1.75}px); font-weight: 700; margin-bottom: 1.5rem; color: ${primaryColor}; text-align: center; line-height: 1.3;">
+                                    ${paper.sections.bab3.title}
+                                </h2>
+                                
+                                <h3 style="font-size: clamp(${baseSize * 1.05}px, 3.5vw, ${baseSize * 1.25}px); font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; color: ${textColor};">
+                                    3.1 Kesimpulan
+                                </h3>
+                                <p style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize}px); line-height: 1.8; text-align: justify; white-space: pre-line; word-wrap: break-word;">
+                                    ${paper.sections.bab3.kesimpulan}
+                                </p>
+
+                                <h3 style="font-size: clamp(${baseSize * 1.05}px, 3.5vw, ${baseSize * 1.25}px); font-weight: 600; margin-top: 1.5rem; margin-bottom: 1rem; color: ${textColor};">
+                                    3.2 Saran
+                                </h3>
+                                <ul style="font-size: clamp(${baseSize * 0.9}px, 3vw, ${baseSize}px); line-height: 1.8; padding-left: 1.5rem;">
+                                    ${paper.sections.bab3.saran.map(item => `<li style="margin-bottom: 0.5rem; word-wrap: break-word;">${item}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div style="margin-top: 2rem;">
+                                <h2 style="font-size: clamp(${baseSize * 1.2}px, 4vw, ${baseSize * 1.5}px); font-weight: 700; margin-bottom: 1rem; color: ${primaryColor};">
+                                    DAFTAR PUSTAKA
+                                </h2>
+                                <div style="font-size: clamp(${baseSize * 0.85}px, 2.5vw, ${baseSize}px); line-height: 1.8;">
+                                    ${paper.sections.daftar_pustaka.map(ref => `
+                                        <p style="margin-bottom: 0.75rem; padding-left: 1.5rem; text-indent: -1.5rem; word-wrap: break-word;">
+                                            ${ref}
+                                        </p>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (currentView === 'list') {
+                app.innerHTML = renderPaperList();
+                
+                document.querySelectorAll('.paper-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        const isDisabled = this.dataset.disabled === 'true';
+                        if (isDisabled || isLoading) return;
+                        
+                        const paperId = parseInt(this.dataset.paperId);
+                        const userSelection = userSelections.find(s => s.user_id === currentUserId);
+                        
+                        if (userSelection && userSelection.paper_id === paperId) {
+                            selectedPaper = papers.find(p => p.id === paperId);
+                            currentView = 'content';
+                            render();
+                        } else if (!userSelection) {
+                            selectPaper(paperId);
+                        }
+                    });
+                });
+            } else {
+                app.innerHTML = renderPaperContent(selectedPaper);
+                
+                document.querySelector('.back-button').addEventListener('click', function() {
+                    currentView = 'list';
+                    render();
+                });
+            }
+        }
+
+        async function onConfigChange(config) {
+            render();
+        }
+
+        async function init() {
+            await loadUserSelections();
+
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.background_color || defaultConfig.background_color,
+                                set: (value) => {
+                                    config.background_color = value;
+                                    window.elementSdk.setConfig({ background_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.surface_color || defaultConfig.surface_color,
+                                set: (value) => {
+                                    config.surface_color = value;
+                                    window.elementSdk.setConfig({ surface_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.text_color || defaultConfig.text_color,
+                                set: (value) => {
+                                    config.text_color = value;
+                                    window.elementSdk.setConfig({ text_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                                set: (value) => {
+                                    config.primary_action_color = value;
+                                    window.elementSdk.setConfig({ primary_action_color: value });
+                                }
+                            },
+                            {
+                                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                                set: (value) => {
+                                    config.secondary_action_color = value;
+                                    window.elementSdk.setConfig({ secondary_action_color: value });
+                                }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: {
+                            get: () => config.font_family || defaultConfig.font_family,
+                            set: (value) => {
+                                config.font_family = value;
+                                window.elementSdk.setConfig({ font_family: value });
+                            }
+                        },
+                        fontSizeable: {
+                            get: () => config.font_size || defaultConfig.font_size,
+                            set: (value) => {
+                                config.font_size = value;
+                                window.elementSdk.setConfig({ font_size: value });
+                            }
+                        }
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["main_title", config.main_title || defaultConfig.main_title],
+                        ["subtitle", config.subtitle || defaultConfig.subtitle]
+                    ])
+                });
+            }
+
+            render();
+        }
+
+        init();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b5cb35f640efd7d',t:'MTc2NzA0Njk5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
